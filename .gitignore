@@ -1,0 +1,15 @@
+/target/
+settings.json
+config.json
+PROJECT_HANDOFF.md
+*.exe
+*.pdb
+*.log
+*.m4a
+*.mp4
+*.wav
+.vscode/
+*.png
+!logo.png
+.DS_Store
+Thumbs.db

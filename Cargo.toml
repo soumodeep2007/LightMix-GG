@@ -1,0 +1,56 @@
+[package]
+name = "lightmix-gg"
+version = "1.0.0"
+edition = "2021"
+description = "Ultra-lightweight pure-Rust Windows desktop audio mixer, Watch Party multi-headphone router, Broadcast Mic DSP pipeline, and 20-slot soundboard"
+license = "MIT"
+repository = "https://github.com/soumodeep2007/LightMix-GG"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.29"
+cpal = "0.15"
+biquad = "0.4"
+rubato = "0.15"
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "wav", "ogg", "vorbis", "pcm"] }
+global-hotkey = "0.6"
+tray-icon = "0.19"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ringbuf = "0.4"
+nnnoiseless = "0.5.2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[dependencies.windows-core]
+version = "0.58"
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "implement",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_System_Registry",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_System_Variant",
+]
+
+[build-dependencies]
+winres = "0.1"
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
