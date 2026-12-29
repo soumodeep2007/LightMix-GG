@@ -17,7 +17,7 @@ It was born out of real frustration with 300–500 MB Electron/CEF audio suites 
 
 I wanted an audio command center that I imagined from first principles:
 - **Zero-Brick Safety:** Never touch Windows Default Input or Default Output — killing LightMix-GG in Task Manager leaves Windows audio 100% intact.
-- **Ultra-Light Footprint:** Drop the GPU window completely when minimized to the system tray (`~4.2 MB` RAM, `0%` GPU).
+- **Ultra-Light Footprint:** Drop the GPU window completely when minimized to the system tray (`~6.2 MB` RAM, `0%` GPU).
 - **Watch Party Built In:** Stream games, movies, or specific apps to a friend's earbuds/speakers simultaneously with independent volume and EQ — **requiring 0 virtual drivers**.
 - **Broadcast Mic + Streamer Mix:** AI fan-noise suppression (`nnnoiseless` RNNoise), warm broadcast EQ, and 2:1 vocal compression mixed cleanly with music and soundboard clips into a single virtual mic feed for Discord, Valorant, or OBS.
 
@@ -28,8 +28,8 @@ I wanted an audio command center that I imagined from first principles:
 | Metric / State | **LightMix-GG v1.0.0** | **SteelSeries GG / Sonar** |
 | :--- | :--- | :--- |
 | **Closed to System Tray** | **~6.2 MB RAM \| ~0.1–0.5% CPU \| 0% GPU** *(Win32 tray daemon drops the `eframe` GPU UI process)* | ~300–500+ MB RAM \| background WebView/CEF helpers |
-| **Active Audio Engine (UI Closed + Streamer Mode + Watch Party)** | **~45–65 MB RAM \| ~0.7% peak CPU** | ~350–600 MB RAM \| higher background overhead |
-| **UI Open (60 FPS `egui`/`glow` Window)** | **~20–25 MB RAM \| ~0.5–1.9% CPU \| ~1.5% GPU** | ~400–700+ MB RAM \| heavy Chromium GPU layers |
+| **Active Audio Engine (UI Closed + Streamer Mode + Watch Party)** | **~5–15 MB RAM \| ~0.7% peak CPU** | ~350–600 MB RAM \| higher background overhead |
+| **UI Open (60 FPS `egui`/`glow` Window)** | **~35–55 MB RAM \| ~0.5–1.9% CPU \| ~1.5% GPU** | ~400–700+ MB RAM \| heavy Chromium GPU layers |
 | **Account / Telemetry** | **Zero login, zero telemetry, 100% offline** | Account sign-in & background telemetry services |
 | **Windows Default Mic/Speaker Safety** | **Task-Manager-kill proof** *(never calls `SetDefaultEndpoint`)* | Hijacks Windows defaults onto Sonar virtual devices |
 | **Distribution** | **Single portable `.exe` (`~9 MB`)** | Large multi-service installer + virtual driver pack |
