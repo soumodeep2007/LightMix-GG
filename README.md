@@ -27,9 +27,9 @@ I wanted an audio command center that I imagined from first principles:
 
 | Metric / State | **LightMix-GG v1.0.0** | **SteelSeries GG / Sonar** |
 | :--- | :--- | :--- |
-| **Closed to System Tray** | **~4.2 MB RAM \| ~0.1–0.5% CPU \| 0% GPU** *(Win32 tray daemon drops the `eframe` GPU UI process)* | ~300–500+ MB RAM \| background WebView/CEF helpers |
-| **Active Audio Engine (UI Closed + Streamer Mode + Watch Party)** | **~10–15 MB RAM \| ~0.7% peak CPU** | ~350–600 MB RAM \| higher background overhead |
-| **UI Open (60 FPS `egui`/`glow` Window)** | **~20–25 MB RAM \| ~0.5–1.5% CPU \| ~1% GPU** | ~400–700+ MB RAM \| heavy Chromium GPU layers |
+| **Closed to System Tray** | **~6.2 MB RAM \| ~0.1–0.5% CPU \| 0% GPU** *(Win32 tray daemon drops the `eframe` GPU UI process)* | ~300–500+ MB RAM \| background WebView/CEF helpers |
+| **Active Audio Engine (UI Closed + Streamer Mode + Watch Party)** | **~45–65 MB RAM \| ~0.7% peak CPU** | ~350–600 MB RAM \| higher background overhead |
+| **UI Open (60 FPS `egui`/`glow` Window)** | **~20–25 MB RAM \| ~0.5–1.9% CPU \| ~1.5% GPU** | ~400–700+ MB RAM \| heavy Chromium GPU layers |
 | **Account / Telemetry** | **Zero login, zero telemetry, 100% offline** | Account sign-in & background telemetry services |
 | **Windows Default Mic/Speaker Safety** | **Task-Manager-kill proof** *(never calls `SetDefaultEndpoint`)* | Hijacks Windows defaults onto Sonar virtual devices |
 | **Distribution** | **Single portable `.exe` (`~9 MB`)** | Large multi-service installer + virtual driver pack |
